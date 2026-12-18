@@ -49,7 +49,12 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
 
   @override
   Future<AppLanguage> getAppLanguage() async {
-    return AppLanguage.fromStorage(sharedPreferences.getString(_appLanguageKey));
+    // Arabic first: a fresh install opens in Arabic whatever the device
+    // language is. The switch in settings still offers system and English.
+    return AppLanguage.fromStorage(
+      sharedPreferences.getString(_appLanguageKey) ??
+          AppLanguage.arabic.storageValue,
+    );
   }
 
   @override

@@ -11,7 +11,7 @@ on:
     - cron: "17 */2 * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -42,6 +42,21 @@ jobs:
       - name: Build web app
         run: flutter build web --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/"
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build the Android APK
+        run: flutter build apk --release
+
+      - name: Put the APK on the site
+        run: |
+          mkdir -p build/web/app
+          cp build/app/outputs/flutter-apk/app-release.apk build/web/app/kora90.apk
+          ls -lh build/web/app/kora90.apk
+
       - name: Add SPA fallback for GitHub Pages
         run: cp build/web/index.html build/web/404.html
 
@@ -49,6 +64,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
+
+      - name: Publish the APK as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Kora 90+ APK
+          body: The current Android build of Kora 90+.
+          files: build/app/outputs/flutter-apk/app-release.apk
 
   deploy:
     needs: build
