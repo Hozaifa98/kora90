@@ -1,7 +1,13 @@
 flutter_launcher_icons:
-  image_path: "assets/images/app_logo_with_background.png"
+  image_path: "assets/images/brand_logo.png"
 
   android: "launcher_icon"
   min_sdk_android: 21
-
+  ios: true
   remove_alpha_ios: true
+
+  web:
+    generate: true
+    image_path: "assets/images/brand_logo.png"
+    background_color: "#000000"
+    theme_color: "#C0F01E"

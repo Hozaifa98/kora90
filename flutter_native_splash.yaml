@@ -1,13 +1,13 @@
 flutter_native_splash:
-  color: "#FFFFFF"
-  color_dark: "#FFFFFF"
-  image: "assets/images/app_logo.png"
-  image_dark: "assets/images/app_logo.png"
+  color: "#000000"
+  color_dark: "#000000"
+  image: "assets/images/brand_logo.png"
+  image_dark: "assets/images/brand_logo.png"
   android_gravity: fill
 
   android_12:
-    color: "#FFFFFF"
-    color_dark: "#FFFFFF"
-    image: "assets/images/android_12_splash_screen.png"
-    image_dark: "assets/images/android_12_splash_screen.png"
+    color: "#000000"
+    color_dark: "#000000"
+    image: "assets/images/brand_logo.png"
+    image_dark: "assets/images/brand_logo.png"
     android_gravity: fill
