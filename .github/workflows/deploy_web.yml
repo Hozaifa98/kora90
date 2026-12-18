@@ -42,6 +42,28 @@ jobs:
       - name: Build web app
         run: flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first --base-href "/${{ github.event.repository.name }}/"
 
+      - name: Carry over the APK that is already live
+        run: |
+          mkdir -p build/web/app
+          carried=0
+          for u in \
+            "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/app/download.apk" \
+            "https://github.com/${{ github.repository }}/releases/download/apk-latest/app-release.apk"; do
+            echo "trying $u"
+            if curl -fsSL --retry 3 -o build/web/app/download.apk "$u"; then
+              size=$(stat -c%s build/web/app/download.apk || echo 0)
+              if [ "$size" -gt 5000000 ] && [ "$(head -c2 build/web/app/download.apk)" = "PK" ]; then
+                echo "carried over the live APK from $u ($size bytes)"
+                carried=1
+                break
+              fi
+            fi
+          done
+          if [ "$carried" -eq 0 ]; then
+            rm -f build/web/app/download.apk
+            echo "no previous APK could be carried over"
+          fi
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -54,17 +76,23 @@ jobs:
 
       - name: Put the APK on the site
         run: |
+          # A failed Android build must never remove the APK that is already live:
+          # the new file replaces the carried-over one only when it really exists.
           if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
-            mkdir -p build/web/app
             cp build/app/outputs/flutter-apk/app-release.apk build/web/app/download.apk
-            ls -lh build/web/app/download.apk
-            # Put the real download size on the page so it never says "varies".
+            echo "shipping the APK built by this run"
+          elif [ -f build/web/app/download.apk ]; then
+            echo "this run built no APK; keeping the previous one ($(stat -c%s build/web/app/download.apk) bytes)"
+          else
+            echo "no APK available at all"
+          fi
+
+          if [ -f build/web/app/download.apk ]; then
             bytes=$(stat -c%s build/web/app/download.apk)
             mb=$(awk "BEGIN { printf \"%.1f\", $bytes / 1048576 }")
             echo "APK size: $bytes bytes = $mb MB"
             sed -i "s|__APK_SIZE_EN__|$mb MB|g; s|__APK_SIZE_AR__|$mb ميجابايت|g" build/web/app/index.html
           else
-            echo "No APK this run; the web build ships without it."
             sed -i "s|__APK_SIZE_EN__|not available|g; s|__APK_SIZE_AR__|غير متاح|g" build/web/app/index.html || true
           fi
 
