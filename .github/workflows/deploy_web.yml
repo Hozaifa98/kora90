@@ -58,8 +58,14 @@ jobs:
             mkdir -p build/web/app
             cp build/app/outputs/flutter-apk/app-release.apk build/web/app/download.apk
             ls -lh build/web/app/download.apk
+            # Put the real download size on the page so it never says "varies".
+            bytes=$(stat -c%s build/web/app/download.apk)
+            mb=$(awk "BEGIN { printf \"%.1f\", $bytes / 1048576 }")
+            echo "APK size: $bytes bytes = $mb MB"
+            sed -i "s|__APK_SIZE_EN__|$mb MB|g; s|__APK_SIZE_AR__|$mb ميجابايت|g" build/web/app/index.html
           else
             echo "No APK this run; the web build ships without it."
+            sed -i "s|__APK_SIZE_EN__|not available|g; s|__APK_SIZE_AR__|غير متاح|g" build/web/app/index.html || true
           fi
 
       - name: Add SPA fallback for GitHub Pages
