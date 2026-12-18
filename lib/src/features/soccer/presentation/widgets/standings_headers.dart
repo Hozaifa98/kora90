@@ -62,14 +62,17 @@ class StandingsHeaders extends StatelessWidget {
                   flex: 2,
                   child: Tooltip(
                     message: headers[index],
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        headers[index],
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        softWrap: false,
-                        style: _getHeaderTextStyle(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          headers[index],
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: _getHeaderTextStyle(context),
+                        ),
                       ),
                     ),
                   ),
