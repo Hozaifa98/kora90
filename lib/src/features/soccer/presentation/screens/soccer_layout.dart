@@ -250,13 +250,9 @@ class _SoccerHead extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: AppSpacing.m,
       children: [
-        Image.asset(AppAssets.markFor(context), height: 32.h),
-        Text(
-          context.l10n.bottomNavigationTitle(currentIndex),
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        Image.asset(AppAssets.markFor(context), height: 24.h),
+        // The name is his own artwork, in Latin letters, in both languages.
+        Image.asset(AppAssets.wordmarkFor(context), height: 15.h),
       ],
     );
   }

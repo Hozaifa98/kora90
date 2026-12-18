@@ -16,6 +16,10 @@ class AppAssets {
   /// only the white parts turn near-black, so the mark never disappears.
   static const String appMarkLight = 'assets/brand/kora90-mark-light.png';
   static const String appLockupLight = 'assets/brand/kora90-lockup-light.png';
+  /// The wordmark alone, cut from the lockup: the name is always set in his
+  /// artwork, in Latin letters, whatever language the app is in.
+  static const String appWordmark = 'assets/brand/kora90-wordmark.png';
+  static const String appWordmarkLight = 'assets/brand/kora90-wordmark-light.png';
 
   /// The mark that reads on the current theme.
   static String markFor(BuildContext context) =>
@@ -24,6 +28,12 @@ class AppAssets {
   /// The lockup that reads on the current theme.
   static String lockupFor(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? appLockup : appLockupLight;
+
+  /// The wordmark that reads on the current theme.
+  static String wordmarkFor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? appWordmark
+      : appWordmarkLight;
   static const String appLogo = appMark;
   static const String appLogoWithBackground =
       '$imagePath/app_logo_with_background.png';

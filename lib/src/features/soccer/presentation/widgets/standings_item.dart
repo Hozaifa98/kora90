@@ -149,6 +149,7 @@ class _RankBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     Color? backgroundColor() {
       if (isGrouped) return context.colorsExt.white;
@@ -160,13 +161,13 @@ class _RankBadge extends StatelessWidget {
         case 1:
           return context.colorsExt.green;
         case 2:
-          return const Color(0xFF3A3A3A);
+          return isDark ? const Color(0xFF3A3A3A) : const Color(0xFFD9D9D9);
         case 3:
-          return const Color(0xFF2C2C2C);
+          return isDark ? const Color(0xFF2C2C2C) : const Color(0xFFE4E4E4);
         case 4:
-          return const Color(0xFF1F1F1F);
+          return isDark ? const Color(0xFF1F1F1F) : const Color(0xFFEFEFEF);
         case 5:
-          return const Color(0xFF1A1A1A);
+          return isDark ? const Color(0xFF1A1A1A) : const Color(0xFFF5F5F5);
         default:
           return Colors.transparent;
       }

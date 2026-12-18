@@ -19,12 +19,15 @@ class StandingsForm extends StatelessWidget {
 
   // Inside the black-and-phosphor palette: a win carries the accent, a draw
   // is a mid grey, a loss is the darkest step.
-  Color _background(BuildContext context, int number) => switch (number) {
-    1 => context.colorsExt.green,
-    0 => const Color(0xFF1F1F1F),
-    2 => const Color(0xFF3A3A3A),
-    _ => context.colorsExt.grey.withOpacitySafe(0.2),
-  };
+  Color _background(BuildContext context, int number) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return switch (number) {
+      1 => context.colorsExt.green,
+      0 => isDark ? const Color(0xFF1F1F1F) : const Color(0xFFE4E4E4),
+      2 => isDark ? const Color(0xFF3A3A3A) : const Color(0xFFCFCFCF),
+      _ => context.colorsExt.grey.withOpacitySafe(0.2),
+    };
+  }
 
   String? _letter(BuildContext context, int number) => switch (number) {
     0 => context.l10n.lostShort,
