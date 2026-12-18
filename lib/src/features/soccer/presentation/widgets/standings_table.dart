@@ -157,7 +157,9 @@ class _ScrollableStandingsTableState extends State<ScrollableStandingsTable> {
               slivers: [
                 SliverPersistentHeader(
                   pinned: true,
-                  delegate: _StandingsHeaderDelegate(),
+                  // The header height follows the text scale, so the labels are
+                  // never clipped.
+                  delegate: _StandingsHeaderDelegate(height: 52.0.h),
                 ),
                 const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s)),
                 SliverList.builder(
@@ -182,6 +184,10 @@ class _ScrollableStandingsTableState extends State<ScrollableStandingsTable> {
 }
 
 class _StandingsHeaderDelegate extends SliverPersistentHeaderDelegate {
+  const _StandingsHeaderDelegate({required this.height});
+
+  final double height;
+
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return const Material(
@@ -191,13 +197,13 @@ class _StandingsHeaderDelegate extends SliverPersistentHeaderDelegate {
   }
 
   @override
-  double get maxExtent => 44.0; // Estimate height based on StandingsHeaders padding/text
+  double get maxExtent => height;
 
   @override
-  double get minExtent => 44.0;
+  double get minExtent => height;
 
   @override
   bool shouldRebuild(covariant _StandingsHeaderDelegate oldDelegate) {
-    return false;
+    return oldDelegate.height != height;
   }
 }
