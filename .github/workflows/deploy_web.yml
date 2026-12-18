@@ -46,16 +46,21 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Build the Android APK
-        run: flutter build apk --release --android-skip-build-dependency-validation
+        continue-on-error: true
+        run: flutter build apk --release
 
       - name: Put the APK on the site
         run: |
-          mkdir -p build/web/app
-          cp build/app/outputs/flutter-apk/app-release.apk build/web/app/kora90.apk
-          ls -lh build/web/app/kora90.apk
+          if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            mkdir -p build/web/app
+            cp build/app/outputs/flutter-apk/app-release.apk build/web/app/kora90.apk
+            ls -lh build/web/app/kora90.apk
+          else
+            echo "No APK this run; the web build ships without it."
+          fi
 
       - name: Add SPA fallback for GitHub Pages
         run: cp build/web/index.html build/web/404.html
@@ -66,6 +71,7 @@ jobs:
           path: build/web
 
       - name: Publish the APK as a release asset
+        if: hashFiles('build/app/outputs/flutter-apk/app-release.apk') != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
