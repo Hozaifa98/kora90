@@ -79,10 +79,13 @@ class AppRouter {
         ],
       ),
       GoRoute(
-        path: Routes.article,
+        path: '${Routes.article}/:id',
         pageBuilder: (context, state) {
           return NoTransitionPage(
-            child: ArticleScreen(item: state.extra as NewsItem),
+            child: ArticleScreen(
+              item: state.extra is NewsItem ? state.extra as NewsItem : null,
+              id: state.pathParameters['id'],
+            ),
           );
         },
       ),

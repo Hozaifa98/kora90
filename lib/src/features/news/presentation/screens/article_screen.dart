@@ -1,28 +1,88 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score/src/core/constants/app_decorations.dart';
 import 'package:live_score/src/core/constants/app_spacing.dart';
 import 'package:live_score/src/core/extensions/context_ext.dart';
 import 'package:live_score/src/features/news/domain/entities/news_item.dart';
+import 'package:live_score/src/features/news/presentation/cubit/news_cubit.dart';
 import 'package:live_score/src/features/news/presentation/widgets/news_time.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The story itself, read inside the app.
-class ArticleScreen extends StatelessWidget {
-  final NewsItem item;
+///
+/// Opens either with the story already in hand (tapped from the list) or from
+/// a link that only carries its id.
+class ArticleScreen extends StatefulWidget {
+  final NewsItem? item;
+  final String? id;
 
-  const ArticleScreen({super.key, required this.item});
+  const ArticleScreen({super.key, this.item, this.id});
 
-  Future<void> _openSource(BuildContext context) async {
+  @override
+  State<ArticleScreen> createState() => _ArticleScreenState();
+}
+
+class _ArticleScreenState extends State<ArticleScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.item == null) {
+      context.read<NewsCubit>().loadNews();
+    }
+  }
+
+  NewsItem? _resolve() {
+    if (widget.item != null) return widget.item;
+    final state = context.read<NewsCubit>().state;
+    if (state is! NewsLoaded) return null;
+    for (final item in state.feed.items) {
+      if (item.id == widget.id) return item;
+    }
+    return null;
+  }
+
+  Future<void> _openSource(NewsItem item) async {
     final uri = Uri.tryParse(item.url);
     if (uri == null) return;
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!opened && context.mounted) {
+    if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.newsLoadFailed)),
       );
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<NewsCubit, NewsState>(
+      builder: (context, _) {
+        final item = _resolve();
+        if (item == null) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: Center(
+              child: CircularProgressIndicator(color: context.colors.primary),
+            ),
+          );
+        }
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: _ArticleView(
+            item: item,
+            onOpenSource: () => _openSource(item),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ArticleView extends StatelessWidget {
+  final NewsItem item;
+  final VoidCallback onOpenSource;
+
+  const _ArticleView({required this.item, required this.onOpenSource});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +177,7 @@ class ArticleScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    onPressed: () => _openSource(context),
+                    onPressed: onOpenSource,
                     icon: const Icon(Icons.open_in_new_rounded, size: 18),
                     label: Text(context.l10n.openSource),
                     style: FilledButton.styleFrom(

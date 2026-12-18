@@ -28,7 +28,11 @@ class _NewsScreenState extends State<NewsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewsCubit, NewsState>(
+    return Directionality(
+      // The feed is Arabic: lay the news feature out right-to-left whatever the
+      // rest of the app's language is.
+      textDirection: TextDirection.rtl,
+      child: BlocBuilder<NewsCubit, NewsState>(
       builder: (context, state) {
         return switch (state) {
           NewsLoaded(feed: final feed) => RefreshIndicator(
@@ -66,6 +70,7 @@ class _NewsScreenState extends State<NewsScreen> {
           _ => const _NewsSkeleton(),
         };
       },
+      ),
     );
   }
 }
@@ -133,7 +138,7 @@ class _NewsList extends StatelessWidget {
         final item = items[index - 1];
         return NewsCard(
           item: item,
-          onTap: () => context.push(Routes.article, extra: item),
+          onTap: () => context.push('${Routes.article}/${item.id}', extra: item),
         );
       },
     );
