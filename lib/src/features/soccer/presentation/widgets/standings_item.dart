@@ -66,6 +66,7 @@ class StandingsItem extends StatelessWidget {
                   // The team block takes whatever the fixed number columns
                   // leave, so the row always fits the screen.
                   Expanded(
+                    flex: 6,
                     child: Row(
                       spacing: metrics.teamContentSpacing,
                       children: [
@@ -98,8 +99,8 @@ class StandingsItem extends StatelessWidget {
                     headersNumbers.length,
                     (colIndex) {
                       final isPoints = colIndex == headersNumbers.length - 1;
-                      return SizedBox(
-                        width: metrics.statColumnWidth.w,
+                      return Expanded(
+                        flex: 2,
                         child: Text(
                           headersNumbers[colIndex],
                           textAlign: TextAlign.center,

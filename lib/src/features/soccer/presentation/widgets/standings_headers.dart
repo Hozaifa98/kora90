@@ -44,6 +44,7 @@ class StandingsHeaders extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
+                flex: 6,
                 child: Row(
                   spacing: metrics.teamContentSpacing,
                   children: [
@@ -57,8 +58,8 @@ class StandingsHeaders extends StatelessWidget {
               ),
               ...List.generate(
                 headers.length,
-                (index) => SizedBox(
-                  width: metrics.statColumnWidth.w,
+                (index) => Expanded(
+                  flex: 2,
                   child: Tooltip(
                     message: headers[index],
                     child: Text(
