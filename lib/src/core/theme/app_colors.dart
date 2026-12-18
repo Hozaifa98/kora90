@@ -11,8 +11,8 @@ class AppColors {
   AppColors._();
 
   // ── Brand ──────────────────────────────────────────────────────────
-  static const Color phosphor = Color(0xFFC0F01E);
-  static const Color phosphorDim = Color(0xFF8FA916);
+  static const Color phosphor = Color(0xFFC1F21D);
+  static const Color phosphorDim = Color(0xFF97BE15);
   static const Color phosphorDeep = Color(0xFF5E7A0A); // accent that reads on white
   static const Color pureBlack = Color(0xFF000000);
 
@@ -78,7 +78,7 @@ class AppColors {
   static const LinearGradient redGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: <Color>[Color(0x26C0F01E), Color(0x0AC0F01E)],
+    colors: <Color>[Color(0x26C1F21D), Color(0x0AC1F21D)],
   );
 
   static const LinearGradient liveGradient = redGradient;
@@ -87,6 +87,6 @@ class AppColors {
   static const LinearGradient accentGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: <Color>[Color(0x1FC0F01E), Color(0x00000000)],
+    colors: <Color>[Color(0x1FC1F21D), Color(0x00000000)],
   );
 }

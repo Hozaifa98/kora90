@@ -1,13 +1,13 @@
 flutter_native_splash:
   color: "#000000"
   color_dark: "#000000"
-  image: "assets/images/brand_logo.png"
-  image_dark: "assets/images/brand_logo.png"
-  android_gravity: fill
+  image: "assets/brand/kora90-lockup.png"
+  image_dark: "assets/brand/kora90-lockup.png"
+  android_gravity: center
 
   android_12:
     color: "#000000"
     color_dark: "#000000"
-    image: "assets/images/brand_logo.png"
-    image_dark: "assets/images/brand_logo.png"
-    android_gravity: fill
+    image: "assets/brand/kora90-mark.png"
+    image_dark: "assets/brand/kora90-mark.png"
+    android_gravity: center

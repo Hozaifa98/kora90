@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#000000",
-    "theme_color": "#C0F01E",
+    "theme_color": "#C1F21D",
     "description": "Live Score is a fast football live score app for fixtures, standings, lineups, match events, and live updates.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
