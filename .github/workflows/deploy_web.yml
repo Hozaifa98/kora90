@@ -56,8 +56,8 @@ jobs:
         run: |
           if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
             mkdir -p build/web/app
-            cp build/app/outputs/flutter-apk/app-release.apk build/web/app/kora90.apk
-            ls -lh build/web/app/kora90.apk
+            cp build/app/outputs/flutter-apk/app-release.apk build/web/app/download.apk
+            ls -lh build/web/app/download.apk
           else
             echo "No APK this run; the web build ships without it."
           fi
