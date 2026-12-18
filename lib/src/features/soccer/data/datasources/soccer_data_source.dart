@@ -85,17 +85,6 @@ class SoccerDataSourceImpl implements SoccerDataSource {
           order[b.id] ?? order.length,
         ),
       );
-      // The API returns competitions in its own order; show them in the
-      // order the app defines, with the Egyptian Premier League first.
-      final order = <int, int>{
-        for (var i = 0; i < AppConstants.availableLeagues.length; i++)
-          AppConstants.availableLeagues[i]: i,
-      };
-      leagues.sort(
-        (a, b) => (order[a.id] ?? order.length).compareTo(
-          order[b.id] ?? order.length,
-        ),
-      );
       return leagues;
     } catch (error) {
       rethrow;
