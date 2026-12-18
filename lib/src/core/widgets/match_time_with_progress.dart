@@ -106,7 +106,10 @@ class _MatchTimeWithProgressState extends State<MatchTimeWithProgress>
                         width: barHeight * 2,
                         height: barHeight * 2,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color:
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? Colors.white
+                                  : Colors.black87,
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(

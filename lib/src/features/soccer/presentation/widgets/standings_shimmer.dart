@@ -21,7 +21,10 @@ class StandingsShimmer extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         itemCount: itemCount,
         separatorBuilder:
-            (context, index) => const Divider(height: 1, color: Colors.white24),
+            (context, index) => Divider(
+              height: 1,
+              color: isDark ? Colors.white24 : Colors.black12,
+            ),
         itemBuilder:
             (context, index) => Padding(
               padding: const EdgeInsets.symmetric(
@@ -34,7 +37,7 @@ class StandingsShimmer extends StatelessWidget {
                     width: 20,
                     height: 20,
                     decoration: const BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? Colors.white : Colors.black54,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -43,7 +46,7 @@ class StandingsShimmer extends StatelessWidget {
                     width: 24,
                     height: 24,
                     decoration: const BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? Colors.white : Colors.black54,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -52,7 +55,7 @@ class StandingsShimmer extends StatelessWidget {
                     width: 100,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? Colors.white : Colors.black54,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -61,7 +64,7 @@ class StandingsShimmer extends StatelessWidget {
                     width: 150,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? Colors.white : Colors.black54,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
