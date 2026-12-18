@@ -62,8 +62,9 @@ class StandingsItem extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  SizedBox(
-                    width: metrics.teamColumnWidth,
+                  // The team block takes whatever the fixed number columns
+                  // leave, so the row always fits the screen.
+                  Expanded(
                     child: Row(
                       spacing: metrics.teamContentSpacing,
                       children: [

@@ -42,8 +42,7 @@ class StandingsHeaders extends StatelessWidget {
           ),
           child: Row(
             children: [
-              SizedBox(
-                width: metrics.teamColumnWidth,
+              Expanded(
                 child: Row(
                   spacing: metrics.teamContentSpacing,
                   children: [
