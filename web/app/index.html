@@ -80,16 +80,18 @@
   }
   .hint { color: #6f6f6f; font-size: 13px; text-align: center; margin: 2px 0 0; }
 
-  /* features */
-  .features { margin: 46px 0 0; display: grid; gap: 12px; }
-  .feature {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start;
-    text-align: start;
+  /* about */
+  .about {
+    margin: 46px 0 0; padding: 22px; border-radius: 20px;
+    border: 1px solid var(--line); background: var(--card); text-align: start;
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 9px; flex: none; }
-  .feature h3 { margin: 0 0 4px; font-size: 17px; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  .about h2 { margin: 0 0 8px; font-size: 20px; }
+  .about-lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .about-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .about-list li { display: flex; gap: 12px; align-items: flex-start; }
+  .about-list b { color: var(--ink); font-weight: 700; }
+  .about-list span:not(.dot) { color: var(--muted); font-size: 15px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: 8px; flex: none; }
 
   /* install */
   .install {
@@ -117,7 +119,6 @@
       overflow: visible; padding: 0; margin: 0;
     }
     .hint { display: none; }
-    .features { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .install { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
     .install p { margin: 0; }
   }
@@ -154,11 +155,17 @@
     <p class="hint" data-i18n="hint"></p>
   </section>
 
-  <section class="features">
-    <div class="feature"><span class="dot"></span><div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div></div>
-    <div class="feature"><span class="dot"></span><div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div></div>
-    <div class="feature"><span class="dot"></span><div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div></div>
-    <div class="feature"><span class="dot"></span><div><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p></div></div>
+  <section class="about">
+    <h2 data-i18n="aboutTitle"></h2>
+    <p class="about-lead" data-i18n="aboutLead"></p>
+    <ul class="about-list">
+    <li><span class="dot"></span><div><b data-i18n="a1t"></b> <span data-i18n="a1d"></span></div></li>
+    <li><span class="dot"></span><div><b data-i18n="a2t"></b> <span data-i18n="a2d"></span></div></li>
+    <li><span class="dot"></span><div><b data-i18n="a3t"></b> <span data-i18n="a3d"></span></div></li>
+    <li><span class="dot"></span><div><b data-i18n="a4t"></b> <span data-i18n="a4d"></span></div></li>
+    <li><span class="dot"></span><div><b data-i18n="a5t"></b> <span data-i18n="a5d"></span></div></li>
+    <li><span class="dot"></span><div><b data-i18n="a6t"></b> <span data-i18n="a6d"></span></div></li>
+    </ul>
   </section>
 
   <section class="install">
@@ -189,14 +196,14 @@
       download: "حمّل للأندرويد",
       openWeb: "افتح على الويب",
       hint: "اسحب لليسار تشوف باقي الشاشات",
-      f1t: "الدوري المصري أولاً",
-      f1d: "الترتيب والمباريات تفتح على الدوري المصري، وبعده ١١ دوري تاني.",
-      f2t: "أخبار عربية",
-      f2d: "أحدث الأخبار من مواقع رياضية عربية، والخبر يتقرأ جوّه التطبيق.",
-      f3t: "عربي وإنجليزي",
-      f3d: "الواجهة عربي بالكامل، وفيها تبديل للإنجليزي وقت ما تحب.",
-      f4t: "أسود افتراضيًا",
-      f4d: "خلفية سودا ولمسة فوسفوري، مريحة للعين بالليل وموفّرة للبطارية.",
+      aboutTitle: "لمحة عن التطبيق",
+      aboutLead: "كورة 90+ تطبيق متابعة كرة عربي، بيجمع لك في مكان واحد:",
+      a1t: "الترتيب:", a1d: "جدول الدوري المصري أول حاجة، ومعاه ١١ دوري تاني.",
+      a2t: "المباريات:", a2d: "نتائج مباشرة، ومباريات النهاردة، والجولات الجاية.",
+      a3t: "تفاصيل المباراة:", a3d: "التشكيل والأحداث والإحصائيات.",
+      a4t: "الأخبار:", a4d: "أخبار كورة عربية من مواقع رياضية، تتقرا جوه التطبيق.",
+      a5t: "عربي وإنجليزي:", a5d: "تغيّر اللغة والمظهر من الإعدادات.",
+      a6t: "أسود وفوسفوري:", a6d: "مجاني وبدون إعلانات.",
       installTitle: "تثبيت الأندرويد",
       installNote: "ده تثبيت من خارج متجر جوجل، فأندرويد هيعرض تحذير وقت التثبيت: اختار \u201cتثبيت\u201d أو اسمح للمتصفح إنه يثبّت من المصدر ده.",
       versionLabel: "الإصدار",
@@ -222,14 +229,14 @@
       download: "Download for Android",
       openWeb: "Open the web app",
       hint: "Swipe to see the rest",
-      f1t: "Egyptian league first",
-      f1d: "The table and the fixtures open on the Egyptian Premier League, with eleven more leagues behind it.",
-      f2t: "Arabic news",
-      f2d: "The latest stories from Arabic football sites, read inside the app.",
-      f3t: "Arabic and English",
-      f3d: "The whole interface is in Arabic, with a switch to English whenever you want it.",
-      f4t: "Dark by default",
-      f4d: "A black field with a phosphor accent: easy on the eye at night and light on the battery.",
+      aboutTitle: "About the app",
+      aboutLead: "Kora 90+ is an Arabic football app that puts it all in one place:",
+      a1t: "Tables:", a1d: "The Egyptian Premier League table first, with eleven more leagues behind it.",
+      a2t: "Matches:", a2d: "Live scores, today's games and the upcoming rounds.",
+      a3t: "Match details:", a3d: "Line-ups, events and statistics.",
+      a4t: "News:", a4d: "Arabic football stories from sports sites, read inside the app.",
+      a5t: "Arabic and English:", a5d: "Change the language and the theme from Settings.",
+      a6t: "Black and phosphor:", a6d: "Free, with no ads.",
       installTitle: "Installing on Android",
       installNote: "This is installed outside Google Play, so Android will warn you first: choose Install, or let your browser install from this source.",
       versionLabel: "Version",
