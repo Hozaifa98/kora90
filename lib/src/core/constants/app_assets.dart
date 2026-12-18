@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 const String imagePath = 'assets/images';
 
 /// Represents the app assets entity/model.
@@ -10,6 +12,18 @@ class AppAssets {
   /// at small sizes; the lockup (with the wordmark) on splash and framing.
   static const String appMark = 'assets/brand/kora90-mark.png';
   static const String appLockup = 'assets/brand/kora90-lockup.png';
+  /// The same artwork redrawn for a light field: the ring keeps its colour and
+  /// only the white parts turn near-black, so the mark never disappears.
+  static const String appMarkLight = 'assets/brand/kora90-mark-light.png';
+  static const String appLockupLight = 'assets/brand/kora90-lockup-light.png';
+
+  /// The mark that reads on the current theme.
+  static String markFor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? appMark : appMarkLight;
+
+  /// The lockup that reads on the current theme.
+  static String lockupFor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? appLockup : appLockupLight;
   static const String appLogo = appMark;
   static const String appLogoWithBackground =
       '$imagePath/app_logo_with_background.png';
