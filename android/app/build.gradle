@@ -14,7 +14,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.radyhaggag.livescore"
+    namespace = "com.hozaifa.kora90"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
 
@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.radyhaggag.livescore"
+        applicationId = "com.hozaifa.kora90"
         minSdk = 29
         targetSdk = 35
         versionCode = flutter.versionCode
