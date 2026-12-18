@@ -109,14 +109,15 @@ class StandingsItem extends StatelessWidget {
                       );
                     },
                   ),
-                  SizedBox(
-                    width: metrics.formColumnWidth,
-                    child: StandingsForm(
-                      form: teamRank.form,
-                      itemSize: metrics.formIndicatorSize,
-                      spacing: metrics.formSpacing,
+                  if (metrics.showForm)
+                    SizedBox(
+                      width: metrics.formColumnWidth,
+                      child: StandingsForm(
+                        form: teamRank.form,
+                        itemSize: metrics.formIndicatorSize,
+                        spacing: metrics.formSpacing,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

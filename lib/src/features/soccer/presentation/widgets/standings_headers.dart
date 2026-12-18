@@ -69,14 +69,15 @@ class StandingsHeaders extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(
-                width: metrics.formColumnWidth,
-                child: Text(
-                  context.l10n.form,
-                  textAlign: TextAlign.center,
-                  style: _getHeaderTextStyle(context),
+              if (metrics.showForm)
+                SizedBox(
+                  width: metrics.formColumnWidth,
+                  child: Text(
+                    context.l10n.form,
+                    textAlign: TextAlign.center,
+                    style: _getHeaderTextStyle(context),
+                  ),
                 ),
-              ),
             ],
           ),
         );

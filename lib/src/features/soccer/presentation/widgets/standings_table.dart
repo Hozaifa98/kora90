@@ -67,7 +67,7 @@ class _StandingsTableState extends State<StandingsTable> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const minWidth = 680.0;
+        const minWidth = 340.0;
         final tableWidth =
             constraints.maxWidth.isFinite && constraints.maxWidth > minWidth
                 ? constraints.maxWidth
@@ -139,7 +139,7 @@ class _ScrollableStandingsTableState extends State<ScrollableStandingsTable> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const minWidth = 680.0;
+        const minWidth = 340.0;
         final tableWidth =
             constraints.maxWidth.isFinite && constraints.maxWidth > minWidth
                 ? constraints.maxWidth

@@ -13,6 +13,7 @@ class StandingsMetrics {
     required this.headerHorizontalPadding,
     required this.headerVerticalPadding,
     required this.teamContentSpacing,
+    this.showForm = true,
   });
 
   final double teamColumnWidth;
@@ -27,6 +28,10 @@ class StandingsMetrics {
   final double headerHorizontalPadding;
   final double headerVerticalPadding;
   final double teamContentSpacing;
+
+  /// On a phone there is no room for the last-five-form column; the numbers
+  /// get the space instead.
+  final bool showForm;
 
   factory StandingsMetrics.fromWidth(double width) {
     if (width >= 1100) {
@@ -61,19 +66,37 @@ class StandingsMetrics {
         teamContentSpacing: 10,
       );
     }
+    if (width >= 560) {
+      return const StandingsMetrics(
+        teamColumnWidth: 180,
+        statColumnWidth: 32,
+        formColumnWidth: 96,
+        rankBadgeSize: 18,
+        teamLogoSize: 18,
+        formIndicatorSize: 13,
+        formSpacing: 4,
+        horizontalPadding: 6,
+        verticalPadding: 6,
+        headerHorizontalPadding: 8,
+        headerVerticalPadding: 10,
+        teamContentSpacing: 8,
+      );
+    }
+    // Phones: fit the eight numbers next to the team, drop the form column.
     return const StandingsMetrics(
-      teamColumnWidth: 240,
-      statColumnWidth: 40,
-      formColumnWidth: 104,
-      rankBadgeSize: 18,
-      teamLogoSize: 18,
-      formIndicatorSize: 14,
-      formSpacing: 4,
-      horizontalPadding: 6,
-      verticalPadding: 6,
-      headerHorizontalPadding: 8,
-      headerVerticalPadding: 10,
-      teamContentSpacing: 8,
+      teamColumnWidth: 132,
+      statColumnWidth: 26,
+      formColumnWidth: 0,
+      rankBadgeSize: 16,
+      teamLogoSize: 16,
+      formIndicatorSize: 12,
+      formSpacing: 3,
+      horizontalPadding: 4,
+      verticalPadding: 5,
+      headerHorizontalPadding: 6,
+      headerVerticalPadding: 8,
+      teamContentSpacing: 6,
+      showForm: false,
     );
   }
 }
