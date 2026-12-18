@@ -123,7 +123,33 @@
   </script>
 </head>
 <body>
-  <img id="splash" class="center contain" src="splash/img/dark-1x.png" srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" aria-hidden="true" alt="">
+  <div id="kora-loader" role="status" aria-live="polite">
+    <img class="kora-mark" src="brand/kora90-mark.png" alt="كورة 90+" width="64" height="64">
+    <div class="kora-track"><div id="kora-bar"></div></div>
+    <p class="kora-line"><span id="kora-status">بنحمّل التطبيق…</span> <span id="kora-pct">0%</span></p>
+  </div>
+  <style>
+    #kora-loader {
+      position: fixed; inset: 0; z-index: 99998; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #000000; color: #FFFFFF;
+      font-family: Tajawal, Tahoma, -apple-system, system-ui, sans-serif;
+      transition: opacity .25s ease;
+    }
+    #kora-loader .kora-mark { display: block; width: 64px; height: 64px; }
+    #kora-loader .kora-track {
+      width: 208px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .14);
+      overflow: hidden;
+    }
+    #kora-loader #kora-bar {
+      width: 2%; height: 100%; border-radius: 999px; background: #C1F21D;
+      transition: width .18s ease;
+    }
+    #kora-loader .kora-line {
+      margin: 0; font-size: 13px; color: #9A9A9A; display: flex; gap: 8px; align-items: baseline;
+    }
+    #kora-loader #kora-pct { color: #C1F21D; font-variant-numeric: tabular-nums; }
+  </style>
   
   <!--
     You can customize the "flutter_bootstrap.js" script.
