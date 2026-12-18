@@ -42,8 +42,9 @@ extension AppL10nHelpers on S {
   String bottomNavigationTitle(int index) {
     return switch (index) {
       0 => liveScore,
-      1 => fixtures,
-      2 => standings,
+      1 => news,
+      2 => fixtures,
+      3 => standings,
       _ => liveScore,
     };
   }

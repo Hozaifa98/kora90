@@ -23,9 +23,17 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(homeScore, awayScore) =>
       "النتيجة الإجمالية (${homeScore} - ${awayScore})";
 
-  static String m1(number) => "الجولة ${number}";
+  static String m1(count) => "منذ ${count} يوم";
 
-  static String m2(number) => "الموسم ${number}";
+  static String m2(count) => "منذ ${count} ساعة";
+
+  static String m3(count) => "منذ ${count} دقيقة";
+
+  static String m4(time) => "آخر تحديث ${time}";
+
+  static String m5(number) => "الجولة ${number}";
+
+  static String m6(number) => "الموسم ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -41,6 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "assist": MessageLookupByLibrary.simpleMessage("صناعة هدف"),
     "dark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "daysAgo": m1,
     "drawnShort": MessageLookupByLibrary.simpleMessage("ت"),
     "english": MessageLookupByLibrary.simpleMessage("الإنجليزية"),
     "errorClientClosedRequest": MessageLookupByLibrary.simpleMessage(
@@ -72,6 +81,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalsAgainstShort": MessageLookupByLibrary.simpleMessage("عليه"),
     "goalsForShort": MessageLookupByLibrary.simpleMessage("له"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "hoursAgo": m2,
+    "justNow": MessageLookupByLibrary.simpleMessage("دلوقتي"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "languageDescription": MessageLookupByLibrary.simpleMessage(
       "اختَر لغة التطبيق أو اجعله يتبع لغة الجهاز.",
@@ -82,6 +93,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "liveFixtures": MessageLookupByLibrary.simpleMessage("المباريات المباشرة"),
     "liveScore": MessageLookupByLibrary.simpleMessage("كورة 90+"),
     "lostShort": MessageLookupByLibrary.simpleMessage("خ"),
+    "minutesAgo": m3,
+    "news": MessageLookupByLibrary.simpleMessage("الأخبار"),
+    "newsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "مش قادر أجيب الأخبار دلوقتي",
+    ),
+    "newsSavedCopy": MessageLookupByLibrary.simpleMessage("نسخة محفوظة"),
+    "newsUpdatedAt": m4,
     "noEvents": MessageLookupByLibrary.simpleMessage(
       "لا توجد أحداث متاحة حالياً",
     ),
@@ -89,6 +107,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noLineups": MessageLookupByLibrary.simpleMessage(
       "لا يوجد تشكيل متاح حالياً",
     ),
+    "noNews": MessageLookupByLibrary.simpleMessage("مفيش أخبار دلوقتي"),
     "noRouteFound": MessageLookupByLibrary.simpleMessage("الصفحة غير موجودة"),
     "noStandingsYet": MessageLookupByLibrary.simpleMessage(
       "لا يوجد ترتيب متاح حالياً.",
@@ -96,11 +115,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "noStats": MessageLookupByLibrary.simpleMessage(
       "لا توجد إحصائيات متاحة حالياً",
     ),
+    "openSource": MessageLookupByLibrary.simpleMessage("افتح الخبر في المصدر"),
     "playedShort": MessageLookupByLibrary.simpleMessage("لعب"),
     "pointsShort": MessageLookupByLibrary.simpleMessage("نقاط"),
     "reload": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
-    "roundNumber": m1,
-    "seasonNumber": m2,
+    "roundNumber": m5,
+    "seasonNumber": m6,
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "standings": MessageLookupByLibrary.simpleMessage("الترتيب"),
     "statistics": MessageLookupByLibrary.simpleMessage("الإحصائيات"),

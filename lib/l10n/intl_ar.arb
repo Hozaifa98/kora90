@@ -73,5 +73,35 @@
   "errorLoadStandings": "تعذر تحميل الترتيب حالياً.",
   "all": "الكل",
   "allLeaguesTooltip": "كل الدوريات",
-  "fullLineups": "التشكيل الكامل"
+  "fullLineups": "التشكيل الكامل",
+  "news": "الأخبار",
+  "noNews": "مفيش أخبار دلوقتي",
+  "newsLoadFailed": "مش قادر أجيب الأخبار دلوقتي",
+  "newsUpdatedAt": "آخر تحديث {time}",
+  "@newsUpdatedAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "newsSavedCopy": "نسخة محفوظة",
+  "openSource": "افتح الخبر في المصدر",
+  "justNow": "دلوقتي",
+  "minutesAgo": "منذ {count} دقيقة",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "hoursAgo": "منذ {count} ساعة",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "daysAgo": "منذ {count} يوم",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  }
 }

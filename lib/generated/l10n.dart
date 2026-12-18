@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -54,9 +55,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Live Score`
+  /// `Kora 90+`
   String get appName {
-    return Intl.message('Live Score', name: 'appName', desc: '', args: []);
+    return Intl.message('Kora 90+', name: 'appName', desc: '', args: []);
   }
 
   /// `No route found`
@@ -84,9 +85,9 @@ class S {
     return Intl.message('Standings', name: 'standings', desc: '', args: []);
   }
 
-  /// `Live Score`
+  /// `Kora 90+`
   String get liveScore {
-    return Intl.message('Live Score', name: 'liveScore', desc: '', args: []);
+    return Intl.message('Kora 90+', name: 'liveScore', desc: '', args: []);
   }
 
   /// `vs`
@@ -461,6 +462,96 @@ class S {
       name: 'fullLineups',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `News`
+  String get news {
+    return Intl.message('News', name: 'news', desc: '', args: []);
+  }
+
+  /// `No news right now`
+  String get noNews {
+    return Intl.message(
+      'No news right now',
+      name: 'noNews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load the news right now`
+  String get newsLoadFailed {
+    return Intl.message(
+      'Could not load the news right now',
+      name: 'newsLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Updated {time}`
+  String newsUpdatedAt(Object time) {
+    return Intl.message(
+      'Updated $time',
+      name: 'newsUpdatedAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Saved copy`
+  String get newsSavedCopy {
+    return Intl.message(
+      'Saved copy',
+      name: 'newsSavedCopy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open in source`
+  String get openSource {
+    return Intl.message(
+      'Open in source',
+      name: 'openSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `just now`
+  String get justNow {
+    return Intl.message('just now', name: 'justNow', desc: '', args: []);
+  }
+
+  /// `{count} min ago`
+  String minutesAgo(Object count) {
+    return Intl.message(
+      '$count min ago',
+      name: 'minutesAgo',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} h ago`
+  String hoursAgo(Object count) {
+    return Intl.message(
+      '$count h ago',
+      name: 'hoursAgo',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} d ago`
+  String daysAgo(Object count) {
+    return Intl.message(
+      '$count d ago',
+      name: 'daysAgo',
+      desc: '',
+      args: [count],
     );
   }
 }

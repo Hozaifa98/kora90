@@ -23,8 +23,9 @@ class SoccerLayout extends StatelessWidget {
 
     final int currentIndex = switch (location) {
       Routes.soccer => 0,
-      Routes.fixtures => 1,
-      Routes.standings => 2,
+      Routes.news => 1,
+      Routes.fixtures => 2,
+      Routes.standings => 3,
       _ => 0,
     };
 
@@ -60,6 +61,11 @@ class SoccerLayout extends StatelessWidget {
                   label: Text(l10n.home),
                 ),
                 NavigationRailDestination(
+                  icon: const Icon(Icons.article_outlined),
+                  selectedIcon: const Icon(Icons.article_rounded),
+                  label: Text(l10n.news),
+                ),
+                NavigationRailDestination(
                   icon: const Icon(Icons.sports_soccer_outlined),
                   selectedIcon: const Icon(Icons.sports_soccer),
                   label: Text(l10n.fixtures),
@@ -88,8 +94,9 @@ class SoccerLayout extends StatelessWidget {
 
   void _onTap(BuildContext context, int index) => switch (index) {
     0 => context.go(Routes.soccer),
-    1 => context.go(Routes.fixtures),
-    2 => context.go(Routes.standings),
+    1 => context.go(Routes.news),
+    2 => context.go(Routes.fixtures),
+    3 => context.go(Routes.standings),
     _ => null,
   };
 }
@@ -147,18 +154,25 @@ class _FloatingBottomNav extends StatelessWidget {
                     onTap: () => onTap(0),
                   ),
                   _NavItem(
+                    icon: Icons.article_outlined,
+                    activeIcon: Icons.article_rounded,
+                    label: l10n.news,
+                    isSelected: currentIndex == 1,
+                    onTap: () => onTap(1),
+                  ),
+                  _NavItem(
                     icon: Icons.sports_soccer_outlined,
                     activeIcon: Icons.sports_soccer,
                     label: l10n.fixtures,
-                    isSelected: currentIndex == 1,
-                    onTap: () => onTap(1),
+                    isSelected: currentIndex == 2,
+                    onTap: () => onTap(2),
                   ),
                   _NavItem(
                     icon: Icons.bar_chart_rounded,
                     activeIcon: Icons.bar_chart_rounded,
                     label: l10n.standings,
-                    isSelected: currentIndex == 2,
-                    onTap: () => onTap(2),
+                    isSelected: currentIndex == 3,
+                    onTap: () => onTap(3),
                   ),
                 ],
               ),

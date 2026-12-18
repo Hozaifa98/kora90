@@ -6,6 +6,9 @@ on:
       - main
       - master
   workflow_dispatch:
+  # Refresh the Arabic news feed and redeploy every two hours.
+  schedule:
+    - cron: "17 */2 * * *"
 
 permissions:
   contents: read
@@ -29,6 +32,9 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: Fetch Arabic news feeds
+        run: python3 tools/fetch_news.py
 
       - name: Install dependencies
         run: flutter pub get

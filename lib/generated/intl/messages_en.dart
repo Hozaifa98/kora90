@@ -23,9 +23,17 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(homeScore, awayScore) =>
       "Aggregate (${homeScore} - ${awayScore})";
 
-  static String m1(number) => "Round ${number}";
+  static String m1(count) => "${count} d ago";
 
-  static String m2(number) => "Season ${number}";
+  static String m2(count) => "${count} h ago";
+
+  static String m3(count) => "${count} min ago";
+
+  static String m4(time) => "Updated ${time}";
+
+  static String m5(number) => "Round ${number}";
+
+  static String m6(number) => "Season ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -41,6 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "assist": MessageLookupByLibrary.simpleMessage("Assist"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "daysAgo": m1,
     "drawnShort": MessageLookupByLibrary.simpleMessage("D"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "errorClientClosedRequest": MessageLookupByLibrary.simpleMessage(
@@ -72,6 +81,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalsAgainstShort": MessageLookupByLibrary.simpleMessage("GA"),
     "goalsForShort": MessageLookupByLibrary.simpleMessage("GF"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "hoursAgo": m2,
+    "justNow": MessageLookupByLibrary.simpleMessage("just now"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "languageDescription": MessageLookupByLibrary.simpleMessage(
       "Choose the app language or follow your device language.",
@@ -82,6 +93,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "liveFixtures": MessageLookupByLibrary.simpleMessage("Live Fixtures"),
     "liveScore": MessageLookupByLibrary.simpleMessage("Kora 90+"),
     "lostShort": MessageLookupByLibrary.simpleMessage("L"),
+    "minutesAgo": m3,
+    "news": MessageLookupByLibrary.simpleMessage("News"),
+    "newsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not load the news right now",
+    ),
+    "newsSavedCopy": MessageLookupByLibrary.simpleMessage("Saved copy"),
+    "newsUpdatedAt": m4,
     "noEvents": MessageLookupByLibrary.simpleMessage(
       "Events are not available yet",
     ),
@@ -91,6 +109,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noLineups": MessageLookupByLibrary.simpleMessage(
       "Lineups are not available yet",
     ),
+    "noNews": MessageLookupByLibrary.simpleMessage("No news right now"),
     "noRouteFound": MessageLookupByLibrary.simpleMessage("No route found"),
     "noStandingsYet": MessageLookupByLibrary.simpleMessage(
       "No standings available yet.",
@@ -98,11 +117,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "noStats": MessageLookupByLibrary.simpleMessage(
       "Statistics are not available yet",
     ),
+    "openSource": MessageLookupByLibrary.simpleMessage("Open in source"),
     "playedShort": MessageLookupByLibrary.simpleMessage("PL"),
     "pointsShort": MessageLookupByLibrary.simpleMessage("Pts"),
     "reload": MessageLookupByLibrary.simpleMessage("Reload"),
-    "roundNumber": m1,
-    "seasonNumber": m2,
+    "roundNumber": m5,
+    "seasonNumber": m6,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "standings": MessageLookupByLibrary.simpleMessage("Standings"),
     "statistics": MessageLookupByLibrary.simpleMessage("Statistics"),

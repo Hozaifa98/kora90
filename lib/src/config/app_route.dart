@@ -14,10 +14,16 @@ import '../features/soccer/presentation/cubit/soccer/soccer_cubit.dart';
 import '../features/soccer/presentation/screens/fixtures_screen.dart';
 import '../features/soccer/presentation/screens/soccer_layout.dart';
 import '../features/soccer/presentation/screens/soccer_screen.dart';
+import '../features/news/domain/entities/news_item.dart';
 import '../features/soccer/presentation/screens/standings_screen.dart';
+import '../features/news/presentation/cubit/news_cubit.dart';
+import '../features/news/presentation/screens/article_screen.dart';
+import '../features/news/presentation/screens/news_screen.dart';
 
 class Routes {
   static const String soccer = '/soccer';
+  static const String news = '/news';
+  static const String article = '/article';
   static const String fixtures = '/fixtures';
   static const String standings = '/standings';
   static const String fixtureDetails = '/fixture_details';
@@ -36,6 +42,7 @@ class AppRouter {
                 create: (context) => sl<LeaguesCubit>()..getLeagues(),
               ),
               BlocProvider(create: (context) => sl<SoccerCubit>()),
+              BlocProvider(create: (context) => sl<NewsCubit>()),
             ],
             child: SoccerLayout(child: child),
           );
@@ -45,6 +52,12 @@ class AppRouter {
             path: Routes.soccer,
             pageBuilder: (context, _) {
               return const NoTransitionPage(child: SoccerScreen());
+            },
+          ),
+          GoRoute(
+            path: Routes.news,
+            pageBuilder: (context, _) {
+              return const NoTransitionPage(child: NewsScreen());
             },
           ),
           GoRoute(
@@ -64,6 +77,14 @@ class AppRouter {
             },
           ),
         ],
+      ),
+      GoRoute(
+        path: Routes.article,
+        pageBuilder: (context, state) {
+          return NoTransitionPage(
+            child: ArticleScreen(item: state.extra as NewsItem),
+          );
+        },
       ),
       GoRoute(
         path: Routes.fixtureDetails,

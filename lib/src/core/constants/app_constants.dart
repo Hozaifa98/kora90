@@ -46,6 +46,10 @@ class AppConstants {
   static bool get isUsingWebProxy =>
       kIsWeb &&
       (webApiProxyBaseUrl.isNotEmpty || defaultWebProxyBaseUrl.isNotEmpty);
+  /// Where the web build is published; the mobile app reads the same news
+  /// feed from here.
+  static const String webAppBaseUrl = 'https://hozaifa98.github.io/live_score';
+
   static const baseImageUrl = 'https://imagecache.365scores.com/image/upload/';
 
   static String clubImage(String clubId, {String size = '24'}) {

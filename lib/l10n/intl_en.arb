@@ -73,5 +73,35 @@
   "errorLoadStandings": "Unable to load standings right now.",
   "all": "All",
   "allLeaguesTooltip": "All leagues",
-  "fullLineups": "Full Lineups"
+  "fullLineups": "Full Lineups",
+  "news": "News",
+  "noNews": "No news right now",
+  "newsLoadFailed": "Could not load the news right now",
+  "newsUpdatedAt": "Updated {time}",
+  "@newsUpdatedAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "newsSavedCopy": "Saved copy",
+  "openSource": "Open in source",
+  "justNow": "just now",
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "hoursAgo": "{count} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "daysAgo": "{count} d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  }
 }
