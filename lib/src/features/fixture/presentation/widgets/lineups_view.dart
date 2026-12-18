@@ -93,7 +93,10 @@ class _LineupsViewState extends State<LineupsView> {
                   width: double.infinity,
                   child: CustomPaint(
                     painter: PitchPainter(
-                      pitchColor: context.colorsExt.darkGreen,
+                      // The pitch stays in the black-and-phosphor family: a
+                      // near-black field with accent markings.
+                      pitchColor: const Color(0xFF0A0A0A),
+                      lineColor: context.colors.primary.withValues(alpha: 0.30),
                     ),
                     child: Padding(
                       padding: const EdgeInsetsDirectional.only(
