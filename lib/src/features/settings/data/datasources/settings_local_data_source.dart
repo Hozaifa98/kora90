@@ -31,7 +31,9 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
     return switch (storedThemeMode) {
       'dark' => ThemeMode.dark,
       'light' => ThemeMode.light,
-      _ => ThemeMode.system,
+      'system' => ThemeMode.system,
+      // Dark is the app's own default; system is used only when chosen.
+      _ => ThemeMode.dark,
     };
   }
 

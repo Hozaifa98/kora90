@@ -150,17 +150,19 @@ class _RankBadge extends StatelessWidget {
       if (isGrouped) return context.colorsExt.white;
       if (teamRank.destinationNum == null) return Colors.transparent;
 
+      // Rank markers stay inside the palette: the accent marks the top spot,
+      // the rest step down through greys.
       switch (teamRank.destinationNum) {
         case 1:
-          return context.colorsExt.blue;
-        case 2:
-          return context.colorsExt.deepOrange;
-        case 3:
           return context.colorsExt.green;
+        case 2:
+          return const Color(0xFF3A3A3A);
+        case 3:
+          return const Color(0xFF2C2C2C);
         case 4:
-          return context.colorsExt.red;
+          return const Color(0xFF1F1F1F);
         case 5:
-          return context.colorsExt.purple;
+          return const Color(0xFF1A1A1A);
         default:
           return Colors.transparent;
       }
@@ -168,7 +170,12 @@ class _RankBadge extends StatelessWidget {
 
     final bgColor = backgroundColor();
     final bool isTransparent = bgColor == Colors.transparent || bgColor == context.colorsExt.white;
-    final rColor = isTransparent ? theme.colorScheme.onSurface : Colors.white;
+    final rColor =
+        teamRank.destinationNum == 1
+            ? theme.colorScheme.onPrimary
+            : isTransparent
+            ? theme.colorScheme.onSurface
+            : Colors.white;
 
     // Use gradient for top 4 if not grouped
     final isTop4 = !isGrouped && teamRank.destinationNum != null && teamRank.destinationNum! <= 4;

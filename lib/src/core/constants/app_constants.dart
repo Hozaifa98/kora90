@@ -4,17 +4,19 @@ import 'package:flutter/foundation.dart';
 class AppConstants {
   AppConstants._();
 
-  static const defaultLeagueId = 7; // English Premier League
+  // The Egyptian Premier League is the app's opening competition.
+  static const defaultLeagueId = 552; // Egyptian Premier League
   static const apiEnglishLangId = 1;
   static const apiArabicLangId = 27;
 
+  /// Leagues shown in the app, in the order they appear on screen.
   static const List<int> availableLeagues = [
+    552, // Egyptian Premier League
     7, // English Premier League
     11, // La Liga
     17, // Serie A
     25, // Bundesliga
     35, // Ligue 1
-    552, // Egyptian Premier League
     572, // UEFA Champions League
     // 332, // it same as 572 champions league but its the qualifiers (not have standings!!!)
     573, // UEFA Europa League

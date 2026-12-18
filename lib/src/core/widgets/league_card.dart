@@ -35,11 +35,13 @@ class LeagueCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
       decoration: BoxDecoration(
         borderRadius: AppBorderRadius.chipAll,
-        gradient: isSelected ? context.colorsExt.accentGradient : null,
-        color: isSelected ? null : context.colorsExt.surfaceGlass,
+        color: isSelected ? context.colors.primary : context.colorsExt.surfaceGlass,
         border: Border.all(
-          color: isSelected ? context.colorsExt.white : context.colors.onSurface.withValues(alpha: 0.1),
-          width: isSelected ? 2 : 1,
+          color:
+              isSelected
+                  ? context.colors.primary
+                  : context.colors.onSurface.withValues(alpha: 0.12),
+          width: 1,
         ),
         boxShadow: isSelected ? [AppShadows.glowShadow(context.colors.primary)] : null,
       ),
@@ -55,7 +57,10 @@ class LeagueCard extends StatelessWidget {
                 softWrap: false,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: isSelected ? context.colorsExt.white : context.colors.onSurface,
+                  color:
+                      isSelected
+                          ? context.colors.onPrimary
+                          : context.colors.onSurface,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 ),
               ),

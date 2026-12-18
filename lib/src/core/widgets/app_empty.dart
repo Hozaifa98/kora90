@@ -71,7 +71,7 @@ class AppEmptyWidget extends StatelessWidget {
               label: Text(retryLabel ?? context.l10n.reload),
               style: FilledButton.styleFrom(
                 backgroundColor: context.colors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: context.colors.onPrimary,
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),

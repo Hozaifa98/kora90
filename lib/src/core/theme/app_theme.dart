@@ -8,10 +8,13 @@ import '../constants/app_decorations.dart';
 
 ThemeData getLightAppTheme() => _buildTheme(
   colorScheme: const ColorScheme.light(
-    primary: AppColors.blue,
-    secondary: AppColors.darkBlue,
+    primary: AppColors.phosphorDeep,
+    onPrimary: AppColors.white,
+    secondary: AppColors.darkGreen,
     surface: AppColors.white,
-    onSurface: AppColors.black,
+    onSurface: Color(0xFF0A0A0A),
+    error: AppColors.error,
+    onError: AppColors.white,
   ),
   scaffoldBackgroundColor: AppColors.lightGrey,
   surfaceColor: AppColors.white,
@@ -28,10 +31,14 @@ ThemeData getLightAppTheme() => _buildTheme(
 
 ThemeData getDarkAppTheme() => _buildTheme(
   colorScheme: const ColorScheme.dark(
-    primary: AppColors.blue,
-    secondary: AppColors.lightRed,
+    primary: AppColors.phosphor,
+    onPrimary: AppColors.pureBlack,
+    secondary: AppColors.phosphorDim,
+    onSecondary: AppColors.pureBlack,
     surface: AppColors.darkSurface,
     onSurface: AppColors.darkOnSurface,
+    error: AppColors.error,
+    onError: AppColors.pureBlack,
   ),
   scaffoldBackgroundColor: AppColors.darkScaffold,
   surfaceColor: AppColors.darkSurface,
@@ -131,6 +138,9 @@ ThemeData _buildTheme({
 
   return ThemeData(
     fontFamily: 'Inter',
+    // Inter has no Arabic glyphs; Tajawal carries them instead of letting the
+    // text fall back to the system font.
+    fontFamilyFallback: const <String>['Tajawal'],
     brightness: colorScheme.brightness,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: scaffoldBackgroundColor,

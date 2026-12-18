@@ -17,10 +17,12 @@ class StandingsForm extends StatelessWidget {
     this.spacing = 5,
   });
 
+  // Inside the black-and-phosphor palette: a win carries the accent, a draw
+  // is a mid grey, a loss is the darkest step.
   Color _background(BuildContext context, int number) => switch (number) {
     1 => context.colorsExt.green,
-    0 => context.colorsExt.red,
-    2 => context.colorsExt.deepOrange, // Amber/Orange for Draw
+    0 => const Color(0xFF1F1F1F),
+    2 => const Color(0xFF3A3A3A),
     _ => context.colorsExt.grey.withOpacitySafe(0.2),
   };
 
@@ -37,7 +39,9 @@ class StandingsForm extends StatelessWidget {
     return Text(
       letter,
       style: TextStyle(
-        color: context.colorsExt.white,
+        color: number == 1
+            ? context.colors.onPrimary
+            : context.colors.onSurface,
         fontSize: itemSize * 0.7,
         fontWeight: FontWeight.bold,
       ),

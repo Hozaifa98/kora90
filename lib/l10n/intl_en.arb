@@ -1,11 +1,11 @@
 {
   "@@locale": "en",
-  "appName": "Live Score",
+  "appName": "Kora 90+",
   "noRouteFound": "No route found",
   "home": "Home",
   "fixtures": "Fixtures",
   "standings": "Standings",
-  "liveScore": "Live Score",
+  "liveScore": "Kora 90+",
   "versus": "vs",
   "statistics": "Statistics",
   "lineups": "Lineups",

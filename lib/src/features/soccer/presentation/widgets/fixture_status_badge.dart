@@ -28,9 +28,10 @@ class FixtureStatusBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: switch (status) {
-          SoccerFixtureStatus.live => context.colorsExt.red,
-          SoccerFixtureStatus.ended => theme.colorScheme.onSurface.withValues(alpha: 0.1),
-          SoccerFixtureStatus.scheduled => context.colorsExt.blue,
+          // The accent is the live signal; text sitting on it is black.
+          SoccerFixtureStatus.live => theme.colorScheme.primary,
+          SoccerFixtureStatus.ended => theme.colorScheme.onSurface.withValues(alpha: 0.08),
+          SoccerFixtureStatus.scheduled => context.colorsExt.surfaceElevated,
         },
         borderRadius: BorderRadius.circular(20.r),
       ),
@@ -47,9 +48,11 @@ class FixtureStatusBadge extends StatelessWidget {
               statusText,
               maxLines: 1,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: isLive || status == SoccerFixtureStatus.scheduled
-                    ? context.colorsExt.white
-                    : theme.colorScheme.onSurface,
+                color: isLive
+                    ? theme.colorScheme.onPrimary
+                    : status == SoccerFixtureStatus.scheduled
+                    ? theme.colorScheme.onSurface
+                    : context.colorsExt.textMuted,
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -95,8 +98,8 @@ class _LiveIndicatorState extends State<_LiveIndicator>
       child: Container(
         width: widget.size,
         height: widget.size,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.onPrimary,
           shape: BoxShape.circle,
         ),
       ),
