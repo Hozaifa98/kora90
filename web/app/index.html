@@ -104,8 +104,9 @@
 
   footer { padding: 40px 0 56px; text-align: center; color: #6f6f6f; font-size: 13px; }
   footer p { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 0; }
-  footer img { width: 88px; height: auto; opacity: .9; }
-  footer a { color: var(--accent); text-decoration: none; }
+  footer p { margin: 0 0 6px; }
+  footer .footer-brand img { width: 96px; height: auto; opacity: .92; }
+  footer .copyright { color: #4f4f4f; }
 
   @media (min-width: 820px) {
     .hero { padding: 92px 0 12px; }
@@ -174,11 +175,10 @@
 </main>
 
 <footer class="wrap">
-  <p>
-    <img src="../brand/kora90-lockup.webp" alt="kora +90">
-    <span data-i18n="footerNote"></span>
-    <a href="../download.html" data-i18n="footerLink"></a>
-  </p>
+  <p class="footer-brand"><img src="../brand/kora90-lockup.webp" alt="kora +90"></p>
+  <p data-i18n="freeNote"></p>
+  <p data-i18n="developer"></p>
+  <p class="copyright" data-i18n="copyright"></p>
 </footer>
 
 <script>
@@ -204,8 +204,9 @@
       androidValue: "10 وأحدث",
       sizeLabel: "الحجم",
       sizeValue: "حسب البناء",
-      footerNote: "نسخة ويب وتطبيق أندرويد من نفس الكود",
-      footerLink: "صفحة التحميل المباشر",
+      freeNote: "مجاني وبدون إعلانات",
+      developer: "المطوّر: kora +90",
+      copyright: "kora+90 © 2026",
       alt1: "ترتيب الدوري المصري",
       alt2: "مباريات اليوم",
       alt3: "المباريات",
@@ -236,8 +237,9 @@
       androidValue: "10 and newer",
       sizeLabel: "Size",
       sizeValue: "varies per build",
-      footerNote: "Web and Android builds from the same code",
-      footerLink: "Direct download page",
+      freeNote: "Free, no ads",
+      developer: "Developer: kora +90",
+      copyright: "kora+90 © 2026",
       alt1: "Egyptian Premier League table",
       alt2: "Today's matches",
       alt3: "Fixtures",
