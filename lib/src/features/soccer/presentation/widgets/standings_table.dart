@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score/src/core/constants/app_spacing.dart';
+import 'package:live_score/src/core/extensions/responsive_size.dart';
 
 import '../../../../core/widgets/leagues_header.dart';
 import '../../domain/entities/team_rank.dart';
@@ -67,7 +68,7 @@ class _StandingsTableState extends State<StandingsTable> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const minWidth = 340.0;
+        final minWidth = 340.0.w;
         final tableWidth =
             constraints.maxWidth.isFinite && constraints.maxWidth > minWidth
                 ? constraints.maxWidth
@@ -139,7 +140,7 @@ class _ScrollableStandingsTableState extends State<ScrollableStandingsTable> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const minWidth = 340.0;
+        final minWidth = 340.0.w;
         final tableWidth =
             constraints.maxWidth.isFinite && constraints.maxWidth > minWidth
                 ? constraints.maxWidth

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score/src/core/extensions/color.dart';
+import 'package:live_score/src/core/extensions/responsive_size.dart';
 import 'package:live_score/src/core/l10n/app_l10n.dart';
 import 'package:live_score/src/core/extensions/context_ext.dart';
 
@@ -57,7 +58,7 @@ class StandingsHeaders extends StatelessWidget {
               ...List.generate(
                 headers.length,
                 (index) => SizedBox(
-                  width: metrics.statColumnWidth,
+                  width: metrics.statColumnWidth.w,
                   child: Tooltip(
                     message: headers[index],
                     child: Text(
@@ -70,7 +71,7 @@ class StandingsHeaders extends StatelessWidget {
               ),
               if (metrics.showForm)
                 SizedBox(
-                  width: metrics.formColumnWidth,
+                  width: metrics.formColumnWidth.w,
                   child: Text(
                     context.l10n.form,
                     textAlign: TextAlign.center,

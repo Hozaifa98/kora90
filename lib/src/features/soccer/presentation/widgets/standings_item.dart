@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score/src/core/extensions/color.dart';
+import 'package:live_score/src/core/extensions/responsive_size.dart';
 import 'package:live_score/src/core/extensions/context_ext.dart';
 
 import '../../../../core/widgets/custom_image.dart';
@@ -73,11 +74,11 @@ class StandingsItem extends StatelessWidget {
                           teamRank: teamRank,
                           totalTeams: totalTeams,
                           isGrouped: isGrouped,
-                          size: metrics.rankBadgeSize,
+                          size: metrics.rankBadgeSize.w,
                         ),
                         CustomImage(
-                          width: metrics.teamLogoSize,
-                          height: metrics.teamLogoSize,
+                          width: metrics.teamLogoSize.w,
+                          height: metrics.teamLogoSize.w,
                           imageUrl: teamRank.team.logo,
                         ),
                         Expanded(
@@ -98,7 +99,7 @@ class StandingsItem extends StatelessWidget {
                     (colIndex) {
                       final isPoints = colIndex == headersNumbers.length - 1;
                       return SizedBox(
-                        width: metrics.statColumnWidth,
+                        width: metrics.statColumnWidth.w,
                         child: Text(
                           headersNumbers[colIndex],
                           textAlign: TextAlign.center,
@@ -112,7 +113,7 @@ class StandingsItem extends StatelessWidget {
                   ),
                   if (metrics.showForm)
                     SizedBox(
-                      width: metrics.formColumnWidth,
+                      width: metrics.formColumnWidth.w,
                       child: StandingsForm(
                         form: teamRank.form,
                         itemSize: metrics.formIndicatorSize,
