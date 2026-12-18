@@ -36,7 +36,7 @@ class StandingsShimmer extends StatelessWidget {
                   Container(
                     width: 20,
                     height: 20,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: isDark ? Colors.white : Colors.black54,
                       shape: BoxShape.circle,
                     ),
@@ -45,7 +45,7 @@ class StandingsShimmer extends StatelessWidget {
                   Container(
                     width: 24,
                     height: 24,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: isDark ? Colors.white : Colors.black54,
                       shape: BoxShape.circle,
                     ),
