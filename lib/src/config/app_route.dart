@@ -81,10 +81,15 @@ class AppRouter {
       GoRoute(
         path: '${Routes.article}/:id',
         pageBuilder: (context, state) {
+          // The article sits outside the shell, so it carries its own news
+          // cubit: that is what lets a link with only an id resolve the story.
           return NoTransitionPage(
-            child: ArticleScreen(
-              item: state.extra is NewsItem ? state.extra as NewsItem : null,
-              id: state.pathParameters['id'],
+            child: BlocProvider(
+              create: (_) => sl<NewsCubit>(),
+              child: ArticleScreen(
+                item: state.extra is NewsItem ? state.extra as NewsItem : null,
+                id: state.pathParameters['id'],
+              ),
             ),
           );
         },
