@@ -50,8 +50,8 @@
     var d = doneBytes();
     var real = (d.got / total) * 0.9;
     // Ease forward between real milestones, never past the next one by much.
-    var eased = shown + 0.006;
-    paint(Math.max(real, Math.min(eased, real + 0.06)), d.label);
+    var eased = shown + 0.012;
+    paint(Math.max(real, Math.min(eased, real + 0.25)), d.label);
     if (!finished) setTimeout(tick, 220);
   }
 
