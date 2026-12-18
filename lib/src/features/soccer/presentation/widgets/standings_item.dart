@@ -43,7 +43,6 @@ class StandingsItem extends StatelessWidget {
         final isLeader = teamRank.rank == 1;
 
         return Material(
-          key: const ValueKey('kora90-flex-rows'),
           color: isEven
               ? context.colorsExt.surfaceGlass.withOpacitySafe(0.3)
               : Colors.transparent,

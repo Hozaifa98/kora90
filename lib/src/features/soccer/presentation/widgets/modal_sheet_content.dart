@@ -59,7 +59,10 @@ class ModalSheetContent extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF102B68), Color(0xFF2C6BED)],
+            colors: [Color(0xFF121212), Color(0xFF000000)],
+          ),
+          border: Border.all(
+            color: context.colorsExt.primary.withOpacitySafe(0.35),
           ),
           borderRadius: BorderRadius.circular(28.r),
           boxShadow: [
